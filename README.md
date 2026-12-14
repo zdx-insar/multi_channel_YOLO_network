@@ -36,8 +36,9 @@ YoloV7-tiny | https://github.com/bubbliiiing/yolov7-tiny-pytorch
 | COCO-Train2017 | [yolov7_x_weights.pth](https://github.com/bubbliiiing/yolov7-pytorch/releases/download/v1.0/yolov7_x_weights.pth) | COCO-Val2017 | 640x640 | 52.4 | 70.5
 
 ## 所需环境
-torch==1.2.0    
-为了使用amp混合精度，推荐使用torch1.7.1以上的版本。
+The proposed network was implemented and evaluated using the following environment:
+Python 3.9，PyTorch 2.5.1，CUDA 11.8
+The required Python packages and their corresponding versions are listed in the requirements.txt file. To reproduce the experiments, users should first configure the software environment and install the required dependencies before running the training and evaluation scripts.。
 
 ## 文件下载
 训练所需的权值可在百度网盘中下载。  
@@ -67,6 +68,8 @@ VOC数据集下载地址如下，里面已经包括了训练集、测试集、�
 训练结果预测需要用到两个文件，分别是yolo.py和predict.py。我们首先需要去yolo.py里面修改model_path以及classes_path，这两个参数必须要修改。   
 **model_path指向训练好的权值文件，在logs文件夹里。   
 classes_path指向检测类别所对应的txt。**   
-完成修改后就可以运行predict.py进行检测了。运行后输入图片路径即可检测。   
+完成修改后就可以运行predict.py进行检测了。运行后输入图片路径即可检测。
+6. 地理分割评估
+   为评估所提模型的空间泛化能力，我们采用地理分隔的数据划分开展了一项额外实验。将研究区划分为训练区域和测试区域，并在两者之间设置中间缓冲区。缓冲区内的样本被排除，以降低空间依赖性以及潜在的信息泄漏。最终数据集包含800个训练图像块和100个测试图像块。
 
-6. 程序运行出现问题欢迎随时交流，邮箱：zdx1601386842@163.com
+7. 程序运行出现问题欢迎随时交流，邮箱：zdx1601386842@163.com
